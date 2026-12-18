@@ -211,3 +211,20 @@ html[data-theme="dark"] .card.result-main{background:linear-gradient(135deg,#e84
 html[data-theme="dark"] .card.result-solar{background:linear-gradient(145deg,#ffe46b,var(--sun) 60%,#ffbf3a)}
 .layout{grid-template-columns:minmax(0,1fr)}.layout>*{min-width:0}
 @media(min-width:880px){.layout{grid-template-columns:440px minmax(0,1fr)}}
+
+/* appliance size and watts */
+.appliances li{display:block}
+.appliances .row1{display:flex;align-items:center;justify-content:space-between}
+.spec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.sizes{display:inline-flex;background:var(--sky);border-radius:999px;padding:3px}
+.size{border:0;background:transparent;font:600 13px var(--sans);color:var(--muted);padding:6px 11px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.size[aria-checked="true"]{background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(47,91,255,.35)}
+.watt{display:inline-flex;align-items:baseline;gap:4px;border:1.5px solid #c5d1f0;border-radius:10px;padding:4px 10px;cursor:text}
+.watt:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,91,255,.22)}
+.watt input{width:5ch;border:0;outline:0;background:transparent;font:700 15px var(--sans);color:var(--navy);text-align:right;padding:0;font-variant-numeric:tabular-nums}
+.watt span{font-size:13px;color:var(--muted);font-weight:600}
+@media(max-width:380px){.size{padding:6px 8px}}
+html[data-theme="dark"] .sizes{background:#1f2b52}
+html[data-theme="dark"] .size[aria-checked="true"]{background:#4d6bff}
+html[data-theme="dark"] .watt{border-color:#33427a}
+html[data-theme="dark"] .watt input{color:#f2f6ff}

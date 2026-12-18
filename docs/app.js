@@ -13,16 +13,18 @@ var A={
   installShare:0.15, installMin:100000,
   generatorShareKept:0.10 // generator still covers 10%
 };
+// sizes: [small, standard, big] as [description, watts]. Standard values follow SolarDecide (Nigeria, 2026);
+// small and big are our own typical ranges. People can type their own watts too.
 var APPLIANCES=[
- {id:"fan",name:"Fan",sub:"70 W",w:70,n:2},
- {id:"tv",name:"TV",sub:"100 W",w:100,n:1},
- {id:"fridge",name:"Fridge",sub:"150 W",w:150,n:1},
- {id:"freezer",name:"Deep freezer",sub:"200 W",w:200,n:0},
- {id:"lights",name:"Light bulbs",sub:"10 W each",w:10,n:6},
- {id:"charge",name:"Phones and laptop charging",sub:"60 W",w:60,n:1},
- {id:"pump",name:"Water pump",sub:"750 W",w:750,n:0},
- {id:"ac",name:"Air conditioner (1 HP)",sub:"900 W",w:900,n:0},
- {id:"heavy",name:"Iron, kettle or microwave",sub:"1,500 W",w:1500,n:0}
+ {id:"fan",name:"Fan",n:2,sz:[["Table fan",40],["Standing fan",60],["Ceiling fan",75]]},
+ {id:"tv",name:"TV",n:1,sz:[["Small LED TV",60],["Medium LED TV",100],["Big LED TV",150]]},
+ {id:"fridge",name:"Fridge",n:1,sz:[["Single door",100],["Standard",150],["Double door",250]]},
+ {id:"freezer",name:"Deep freezer",n:0,sz:[["Small chest",100],["200 litre chest",150],["Big or upright",250]]},
+ {id:"lights",name:"Light bulbs",n:6,sz:[["5 W LED",5],["9 W LED",9],["18 W or old bulb",18]]},
+ {id:"charge",name:"Phones and laptop charging",n:1,sz:[["Phones only",20],["Phone and laptop",40],["Laptop and more",65]]},
+ {id:"pump",name:"Water pump",n:0,sz:[["0.5 HP",400],["1 HP",750],["1.5 HP",1100]]},
+ {id:"ac",name:"Air conditioner",n:0,sz:[["0.75 HP",700],["1 HP",900],["1.5 HP",1200]]},
+ {id:"heavy",name:"Iron, kettle or microwave",n:0,sz:[["Small iron",1000],["Kettle or iron",1500],["Microwave oven",1200]]}
 ];
 var PLACEMENTS=[
  {id:"far",name:"Outside, far from the house",desc:"6 m or more from any window, door or vent",lv:"ok"},
@@ -30,8 +32,8 @@ var PLACEMENTS=[
  {id:"covered",name:"Under a porch, in a passage or on a balcony",desc:"Covered or half-open space",lv:"bad"},
  {id:"inside",name:"Inside a room, kitchen, store or garage",desc:"Indoors, even with the door open",lv:"bad"}
 ];
-var state={placement:"far",counts:{}};
-APPLIANCES.forEach(function(a){state.counts[a.id]=a.n;});
+var state={placement:"far",counts:{},size:{},watts:{}};
+APPLIANCES.forEach(function(a){state.counts[a.id]=a.n;state.size[a.id]=1;state.watts[a.id]=a.sz[1][1];});
 var $=function(id){return document.getElementById(id);};
 var N=new Intl.NumberFormat("en-NG");
 function naira(x){return "₦"+N.format(Math.round(x));}
@@ -44,19 +46,37 @@ function fmtInput(el){var v=num(el.value);el.value=v?N.format(v):"";}
 
 // ---- build UI ----
 var ul=$("appliances");
+var SIZES=["Small","Standard","Big"];
 APPLIANCES.forEach(function(a){
-  var li=document.createElement("li");
-  li.innerHTML='<span class="name">'+a.name+'<small>'+a.sub+'</small></span>'+
+  var li=document.createElement("li");li.id="li-"+a.id;
+  li.innerHTML='<div class="row1"><span class="name">'+a.name+'<small id="d-'+a.id+'"></small></span>'+
     '<span class="stepper"><button type="button" aria-label="Fewer '+a.name+'" data-d="-1" data-id="'+a.id+'">−</button>'+
     '<output id="n-'+a.id+'">'+a.n+'</output>'+
-    '<button type="button" aria-label="More '+a.name+'" data-d="1" data-id="'+a.id+'">+</button></span>';
+    '<button type="button" aria-label="More '+a.name+'" data-d="1" data-id="'+a.id+'">+</button></span></div>'+
+    '<div class="spec"><span class="sizes" role="radiogroup" aria-label="'+a.name+' size">'+
+    SIZES.map(function(z,i){return '<button type="button" role="radio" class="size" data-id="'+a.id+'" data-i="'+i+'" aria-checked="'+(i===1)+'">'+z+'</button>';}).join("")+
+    '</span><label class="watt"><input inputmode="numeric" id="w-'+a.id+'" data-id="'+a.id+'" value="'+a.sz[1][1]+'" aria-label="Watts for '+a.name+'"><span>W</span></label></div>';
   ul.appendChild(li);
+  $("d-"+a.id).textContent=a.sz[1][0];
 });
+var tip=document.createElement("p");tip.className="fine";
+tip.textContent="Not sure? Pick a size. Know the exact watts? Tap the number and type it. It is on the sticker at the back of the appliance.";
+ul.parentNode.insertBefore(tip,ul.nextSibling);
 ul.addEventListener("click",function(e){
-  var b=e.target.closest("button");if(!b)return;
+  var z=e.target.closest(".size");
+  if(z){var id=z.dataset.id,i=+z.dataset.i,a=APPLIANCES.filter(function(x){return x.id===id;})[0];
+    state.size[id]=i;state.watts[id]=a.sz[i][1];$("w-"+id).value=a.sz[i][1];$("d-"+id).textContent=a.sz[i][0];
+    [].forEach.call(z.parentNode.children,function(c){c.setAttribute("aria-checked",c===z);});calc();return;}
+  var b=e.target.closest(".stepper button");if(!b)return;
   var id=b.dataset.id,d=+b.dataset.d,max=id==="lights"?30:10;
   state.counts[id]=Math.max(0,Math.min(max,state.counts[id]+d));
   $("n-"+id).textContent=state.counts[id];calc();
+});
+ul.addEventListener("input",function(e){
+  var w=e.target.closest(".watt input");if(!w)return;
+  var id=w.dataset.id,v=Math.max(0,Math.min(5000,num(w.value)));state.watts[id]=v;
+  [].forEach.call(w.closest(".spec").querySelectorAll(".size"),function(c){c.setAttribute("aria-checked","false");});
+  $("d-"+id).textContent="Your own number";calc();
 });
 var pl=$("placement");
 PLACEMENTS.forEach(function(p){
@@ -101,7 +121,7 @@ function calc(){
   var spend=num($("spend").value),price=num($("price").value)||1149,per=$("period").value;
   var perMonth=per==="week"?spend*52/12:per==="day"?spend*365/12:spend;
   var litresMonth=perMonth/price,kwhDay=litresMonth*12/365/A.litresPerKwh;
-  var peakW=APPLIANCES.reduce(function(s,a){return s+a.w*state.counts[a.id];},0);
+  var peakW=APPLIANCES.reduce(function(s,a){return s+state.watts[a.id]*state.counts[a.id];},0);
   // solar sizing
   var kwp=kwhDay/(A.sunHours*(1-A.losses));
   var panels=Math.max(kwhDay>0?1:0,Math.ceil(kwp*1000/400));

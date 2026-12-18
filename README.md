@@ -29,6 +29,7 @@ Move a slider and every number updates at once, in the style of Wise's fee calcu
 | Battery | ₦480,000 for 9.6 kWh lithium | SolarDecide, Apr 2026 |
 | Inverter | ₦550,000 to ₦900,000 for 5 kVA | SolarDecide, Apr 2026 |
 | Installation | ₦120,000 to ₦200,000 | SolarDecide, Apr 2026 |
+| Appliance watts | Small, Standard and Big sizes, editable | Standard follows SolarDecide (Nigeria); Small and Big are our own ranges |
 | Safe distance | 6 m (20 ft) | US Consumer Product Safety Commission |
 
 Solar prices come from a single source and vary by roughly 10% between cities. Treat results as a planning estimate, not a quote.
