@@ -75,6 +75,26 @@ pl.addEventListener("click",function(e){
 $("period").addEventListener("change",calc);
 $("sleeping").addEventListener("change",calc);
 
+// ---- smooth number changes ----
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function tween(el,to,fmt){
+  var from=el._v||0;el._v=to;cancelAnimationFrame(el._raf);
+  if(reduce||from===to){el.textContent=fmt(to);return;}
+  var t0=performance.now(),d=380;
+  (function step(t){var k=Math.min(1,(t-t0)/d);k=1-Math.pow(1-k,3);
+    el.textContent=fmt(from+(to-from)*k);if(k<1)el._raf=requestAnimationFrame(step);})(t0);
+}
+// ---- light / dark switch ----
+(function(){
+  var b=$("theme"),root=document.documentElement;
+  function sync(){var d=root.dataset.theme==="dark";b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");}
+  b.addEventListener("click",function(){
+    var n=root.dataset.theme==="dark"?"light":"dark";root.dataset.theme=n;
+    try{localStorage.setItem("theme",n);}catch(e){}sync();
+  });
+  sync();
+})();
+
 // ---- calculation ----
 var R={};
 function calc(){
@@ -101,13 +121,13 @@ function calc(){
      perKwh:kwhDay>0?perMonth/(kwhDay*365/12):0,kwhDay:kwhDay,
      total:total,panels:panels,kwp:panels*0.4,battKwh:battKwh,kva:kva,
      panelCost:panelCost,battCost:battCost,invCost:invCost,install:install,payback:payback,save5:save5};
-  $("r-month").textContent=naira(R.perMonth);
+  tween($("r-month"),R.perMonth,naira);
   $("st-month").textContent=naira(R.perMonth);
   $("r-year").textContent=naira(R.year);
   $("r-five").textContent=nairaShort(R.five);
   $("r-litres").textContent=N.format(Math.round(R.litres))+" litres";
   $("r-kwh").textContent=naira(R.perKwh)+" per kWh";
-  $("s-cost").textContent=total?nairaShort(total):"₦0";
+  tween($("s-cost"),total,function(v){return v?nairaShort(v):"₦0";});
   $("s-panels").textContent=panels+" × 400 W · "+naira(panelCost);
   $("s-battery").textContent=battKwh.toFixed(1)+" kWh · "+naira(battCost);
   $("s-inverter").textContent=kva+" kVA · "+naira(invCost);
