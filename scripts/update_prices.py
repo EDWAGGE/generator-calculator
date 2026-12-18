@@ -23,22 +23,24 @@ def parse_states(text):
             found.setdefault("Abuja" if name in ("FCT", "Abuja FCT") else name, price)
     return found
 
-def newest_article(listing_html):
-    links = re.findall(r'href="((?:https://(?:www\.)?legit\.ng)?/business-economy/energy/\d+-[^"]*nnpc[^"]*petrol[^"]*)"', listing_html)
+def candidate_articles(listing_html):
+    """Petrol-price article links, newest first (Legit.ng ids go up over time)."""
+    links = set(re.findall(r'href="((?:https://(?:www\.)?legit\.ng)?/business-economy/energy/\d+-[^"]*petrol[^"]*)"', listing_html))
     links = [l if l.startswith("http") else "https://www.legit.ng" + l for l in links]
-    return max(links, key=lambda u: int(re.search(r"/(\d+)-", u).group(1))) if links else None
+    return sorted(links, key=lambda u: -int(re.search(r"/(\d+)-", u).group(1)))
 
 def main():
     data = json.loads(OUT.read_text())
     data["checked"] = datetime.date.today().isoformat()
     try:
-        url = newest_article(get(LIST_URL))
-        html = get(url) if url else ""
-        states = parse_states(html)
-        if len(states) >= 3:
-            m = re.search(r'article:published_time"\s+content="(\d{4}-\d{2}-\d{2})', html)
-            data.update(states=states, source_url=url, price_date=m.group(1) if m else data["checked"])
-            print("updated", states)
+        for url in candidate_articles(get(LIST_URL))[:10]:
+            html = get(url)
+            states = parse_states(html)
+            if len(states) >= 3:
+                m = re.search(r'article:published_time"\s+content="(\d{4}-\d{2}-\d{2})', html)
+                data.update(states=states, source_url=url, price_date=m.group(1) if m else data["checked"])
+                print("updated from", url, states)
+                break
         else:
             print("no usable prices found, keeping old ones")
     except Exception as e:
