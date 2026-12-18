@@ -121,7 +121,7 @@ function risk(){
   var sleep=$("sleeping").checked,bad=p.lv==="bad";
   var el=$("risk"),lv=$("risk-level"),tx=$("risk-text"),tips=$("risk-tips");
   var level=p.lv;if(p.lv==="warn"&&sleep)level="bad";
-  el.className="risk lv-"+level;
+  el.className="card risk lv-"+level;
   var title={far:"Lower risk",near:sleep?"Dangerous":"Risky",covered:"Dangerous",inside:"This can kill"}[p.id];
   lv.textContent=title;
   tx.textContent={
@@ -157,13 +157,13 @@ function card(){
   x.fillStyle="#51618a";x.font="500 44px Inter,system-ui,sans-serif";x.fillText("My generator costs me about",70,260);
   x.fillStyle="#0b1f4b";x.font="600 150px Inter,system-ui,sans-serif";x.fillText(naira(R.perMonth),70,420);
   x.fillStyle="#51618a";x.font="500 44px system-ui,sans-serif";x.fillText("a month, "+naira(R.year)+" a year",70,490);
-  x.fillStyle="#ffd23f";x.fillRect(70,580,940,10);
+  x.fillStyle="#0a7a58";x.fillRect(70,580,940,6);
   x.fillStyle="#0b1f4b";x.font="600 46px Inter,system-ui,sans-serif";x.fillText("Solar could replace it for",70,690);
   x.fillStyle="#0a7a58";x.font="600 120px Inter,system-ui,sans-serif";x.fillText(nairaShort(R.total),70,820);
   x.fillStyle="#0b1f4b";x.font="500 44px system-ui,sans-serif";
   x.fillText(R.payback&&R.payback<=60?"and pays for itself in about "+Math.max(1,Math.round(R.payback))+" months":"",70,890);
   var bad=R.riskLevel==="bad";
-  x.fillStyle=bad?"#fdecec":R.riskLevel==="warn"?"#fff3d6":"#e2f6d5";x.fillRect(70,970,940,190);
+  x.fillStyle=bad?"#ffe1e4":R.riskLevel==="warn"?"#fff0c9":"#d9f7ec";x.fillRect(70,970,940,190);
   x.fillStyle=bad?"#d11f33":R.riskLevel==="warn"?"#8a5a00":"#0a7a58";x.font="600 54px Inter,system-ui,sans-serif";
   x.fillText("Generator placement: "+R.riskTitle,100,1060);
   x.fillStyle="#0b1f4b";x.font="500 34px system-ui,sans-serif";
