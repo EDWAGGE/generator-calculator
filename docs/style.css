@@ -95,3 +95,7 @@ dialog input{font:16px var(--sans);padding:12px;border:1.5px solid var(--line);b
 .sticky.hide{display:none}
 @media(min-width:880px){.sticky{display:none}}
 .foot{padding-bottom:90px}
+.faq{margin:40px 0}
+.faq details{border-top:1px solid var(--line);padding:12px 0}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{margin:8px 0 0;color:var(--muted)}

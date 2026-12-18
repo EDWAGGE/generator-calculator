@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://edwagge.github.io/generator-calculator/sitemap.xml

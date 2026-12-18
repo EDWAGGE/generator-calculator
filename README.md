@@ -39,7 +39,7 @@ Solar prices come from a single source and vary by roughly 10% between cities. T
 
 ## Files
 
-- `docs/` is the website (plain HTML, CSS and JavaScript, no build step). GitHub Pages serves this folder.
+- `docs/` is the website (with sitemap, robots.txt and a share image) (plain HTML, CSS and JavaScript, no build step). GitHub Pages serves this folder.
 - `research/` holds the deaths data.
 - `preview/` holds screenshots.
 
