@@ -121,7 +121,7 @@ function risk(){
   var sleep=$("sleeping").checked,bad=p.lv==="bad";
   var el=$("risk"),lv=$("risk-level"),tx=$("risk-text"),tips=$("risk-tips");
   var level=p.lv;if(p.lv==="warn"&&sleep)level="bad";
-  el.className="card risk lv-"+level;
+  el.className="risk lv-"+level;
   var title={far:"Lower risk",near:sleep?"Dangerous":"Risky",covered:"Dangerous",inside:"This can kill"}[p.id];
   lv.textContent=title;
   tx.textContent={
@@ -152,23 +152,23 @@ function risk(){
 // ---- share card ----
 function card(){
   var c=document.createElement("canvas");c.width=1080;c.height=1350;var x=c.getContext("2d");
-  x.fillStyle="#f4f1ea";x.fillRect(0,0,1080,1350);
-  x.fillStyle="#1c1b17";x.font="600 34px system-ui,sans-serif";x.fillText("Generator check",70,110);
-  x.fillStyle="#6a665b";x.font="500 44px Georgia,serif";x.fillText("My generator costs me about",70,260);
-  x.fillStyle="#1c1b17";x.font="600 150px Georgia,serif";x.fillText(naira(R.perMonth),70,420);
-  x.fillStyle="#6a665b";x.font="500 44px system-ui,sans-serif";x.fillText("a month, "+naira(R.year)+" a year",70,490);
-  x.fillStyle="#0d5c3b";x.fillRect(70,580,940,6);
-  x.fillStyle="#1c1b17";x.font="600 46px Georgia,serif";x.fillText("Solar could replace it for",70,690);
-  x.fillStyle="#0d5c3b";x.font="600 120px Georgia,serif";x.fillText(nairaShort(R.total),70,820);
-  x.fillStyle="#1c1b17";x.font="500 44px system-ui,sans-serif";
+  x.fillStyle="#ffffff";x.fillRect(0,0,1080,1350);
+  x.fillStyle="#0e0f0c";x.font="600 34px system-ui,sans-serif";x.fillText("Generator check",70,110);
+  x.fillStyle="#5d7079";x.font="500 44px Inter,system-ui,sans-serif";x.fillText("My generator costs me about",70,260);
+  x.fillStyle="#0e0f0c";x.font="600 150px Inter,system-ui,sans-serif";x.fillText(naira(R.perMonth),70,420);
+  x.fillStyle="#5d7079";x.font="500 44px system-ui,sans-serif";x.fillText("a month, "+naira(R.year)+" a year",70,490);
+  x.fillStyle="#9fe870";x.fillRect(70,580,940,10);
+  x.fillStyle="#0e0f0c";x.font="600 46px Inter,system-ui,sans-serif";x.fillText("Solar could replace it for",70,690);
+  x.fillStyle="#2f5711";x.font="600 120px Inter,system-ui,sans-serif";x.fillText(nairaShort(R.total),70,820);
+  x.fillStyle="#0e0f0c";x.font="500 44px system-ui,sans-serif";
   x.fillText(R.payback&&R.payback<=60?"and pays for itself in about "+Math.max(1,Math.round(R.payback))+" months":"",70,890);
   var bad=R.riskLevel==="bad";
-  x.fillStyle=bad?"#fbe7e4":R.riskLevel==="warn"?"#fbefd2":"#e1efe7";x.fillRect(70,970,940,190);
-  x.fillStyle=bad?"#b3261e":R.riskLevel==="warn"?"#8a5a00":"#0d5c3b";x.font="600 54px Georgia,serif";
+  x.fillStyle=bad?"#fdecec":R.riskLevel==="warn"?"#fff3d6":"#e2f6d5";x.fillRect(70,970,940,190);
+  x.fillStyle=bad?"#d03238":R.riskLevel==="warn"?"#8a5a00":"#2f5711";x.font="600 54px Inter,system-ui,sans-serif";
   x.fillText("Generator placement: "+R.riskTitle,100,1060);
-  x.fillStyle="#1c1b17";x.font="500 34px system-ui,sans-serif";
+  x.fillStyle="#0e0f0c";x.font="500 34px system-ui,sans-serif";
   x.fillText(bad?"Fumes can kill. Keep it 6 m outside.":"Keep it 6 m from windows and doors.",100,1115);
-  x.fillStyle="#6a665b";x.font="500 30px system-ui,sans-serif";
+  x.fillStyle="#5d7079";x.font="500 30px system-ui,sans-serif";
   x.fillText("Check yours: "+location.host+location.pathname.replace(/index\.html$/,""),70,1270);
   return c;
 }

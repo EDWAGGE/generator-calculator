@@ -7,7 +7,7 @@
 <meta name="description" content="Free Nigeria calculator: what your petrol generator costs each month, when solar pays for itself, and whether your generator is placed safely away from carbon monoxide risk.">
 <link rel="canonical" href="https://edwagge.github.io/generator-calculator/">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#0d5c3b">
+<meta name="theme-color" content="#9fe870">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Generator check">
 <meta property="og:title" content="Generator vs Solar Cost Calculator Nigeria + Fume Safety Check">
@@ -30,104 +30,99 @@
 {"@type":"Question","name":"How much does it cost to run a petrol generator in Lagos?","acceptedAnswer":{"@type":"Answer","text":"Petrol was about N1,149 a litre in Lagos in December 2026 and a small generator burns roughly 0.7 litres per kWh. Enter your weekly spend in the calculator to see your monthly and yearly cost."}}
 ]}]}
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <span class="mark">Generator check</span>
-    <a class="top-link" href="#sources">Sources</a>
+    <span class="mark"><i></i>Generator check</span>
+    <nav><a href="#fumes">Fume safety</a><a href="#sources">Sources</a></nav>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="intro">
+<main>
+  <section class="hero">
     <h1>What is your generator really costing you?</h1>
-    <p>Put in what you spend on petrol. The numbers below change as you type.</p>
+    <p>Type what you spend on petrol. See the real cost, what solar would cost, and whether your generator is placed safely.</p>
+
+    <div class="calc">
+      <div class="calc-in">
+        <label class="box" for="spend">
+          <span class="box-label">I spend on petrol</span>
+          <span class="box-row">
+            <span class="box-num"><span class="pre">₦</span><input id="spend" inputmode="numeric" autocomplete="off" value="25,000"></span>
+            <span class="pill"><select id="period" aria-label="Period">
+              <option value="week" selected>per week</option>
+              <option value="day">per day</option>
+              <option value="month">per month</option>
+            </select></span>
+          </span>
+        </label>
+
+        <ol class="steps">
+          <li><i>÷</i>
+            <label for="price"><span class="step-val"><span class="pre">₦</span><input id="price" inputmode="numeric" autocomplete="off" value="1,149"></span>
+            <span class="step-sub">Petrol price per litre. NNPC Lagos, 14 Dec 2026. Change it to what you pay.</span></label></li>
+          <li><i>=</i><div><span class="step-val" id="r-litres">0 litres</span><span class="step-sub">Petrol you burn each month</span></div></li>
+        </ol>
+      </div>
+
+      <div class="calc-out" id="r-top" aria-live="polite">
+        <p class="out-label">Your generator costs you</p>
+        <p class="out-total"><span id="r-month">₦0</span><small>a month</small></p>
+        <ol class="steps tight">
+          <li><i>×</i><div><span class="step-val" id="r-year">₦0</span><span class="step-sub">Over a year</span></div></li>
+          <li><i>×</i><div><span class="step-val" id="r-five">₦0</span><span class="step-sub">Over five years</span></div></li>
+          <li><i>=</i><div><span class="step-val" id="r-kwh">₦0 per kWh</span><span class="step-sub">What each unit of power costs you</span></div></li>
+        </ol>
+      </div>
+    </div>
   </section>
 
-  <div class="layout">
-    <section class="card inputs" aria-label="Your generator">
-      <label class="field big" for="spend">
-        <span class="field-label">I spend on petrol</span>
-        <span class="field-row">
-          <span class="field-prefix">₦</span>
-          <input id="spend" inputmode="numeric" autocomplete="off" value="25,000">
-          <select id="period" aria-label="Period">
-            <option value="week" selected>per week</option>
-            <option value="day">per day</option>
-            <option value="month">per month</option>
-          </select>
-        </span>
-      </label>
-
-      <label class="field big" for="price">
-        <span class="field-label">Petrol price near me</span>
-        <span class="field-row">
-          <span class="field-prefix">₦</span>
-          <input id="price" inputmode="numeric" autocomplete="off" value="1,149">
-          <span class="field-suffix">per litre</span>
-        </span>
-        <span class="hint">NNPC Lagos pump price, 14 Dec 2026. Change it to what you actually pay.</span>
-      </label>
-
-      <div class="field">
-        <span class="field-label">What do you run on it?</span>
-        <ul class="appliances" id="appliances"></ul>
-      </div>
-
-      <div class="field">
-        <span class="field-label">Where does the generator sit?</span>
-        <div class="choices" id="placement" role="radiogroup" aria-label="Generator placement"></div>
-      </div>
-
-      <label class="check">
-        <input type="checkbox" id="sleeping">
-        <span>It runs while people are sleeping</span>
-      </label>
+  <div class="stack">
+    <section class="panel" aria-labelledby="setup-h">
+      <h2 id="setup-h">What do you run on it?</h2>
+      <p class="sub">This sizes the solar system and tells us how much power you really need.</p>
+      <ul class="appliances" id="appliances"></ul>
     </section>
 
-    <section class="results" id="r-top" aria-live="polite">
-      <div class="card result-main">
-        <p class="eyebrow">Your generator costs you about</p>
-        <p class="total"><span id="r-month">₦0</span><small> a month</small></p>
-        <dl class="lines">
-          <div><dt>Over a year</dt><dd id="r-year">₦0</dd></div>
-          <div><dt>Over five years</dt><dd id="r-five">₦0</dd></div>
-          <div><dt>Petrol you burn each month</dt><dd id="r-litres">0 litres</dd></div>
-          <div><dt>What each unit of power costs you</dt><dd id="r-kwh">₦0 per kWh</dd></div>
-        </dl>
-      </div>
-
-      <div class="card result-solar">
-        <p class="eyebrow">A solar and inverter setup for this load</p>
-        <p class="total green"><span id="s-cost">₦0</span></p>
-        <p class="payback" id="s-payback"></p>
-        <dl class="lines">
-          <div><dt>Solar panels</dt><dd id="s-panels"></dd></div>
-          <div><dt>Battery (lithium)</dt><dd id="s-battery"></dd></div>
-          <div><dt>Inverter</dt><dd id="s-inverter"></dd></div>
-          <div><dt>Fitting and cables</dt><dd id="s-install"></dd></div>
-          <div class="strong"><dt>Saved after five years</dt><dd id="s-save5"></dd></div>
-        </dl>
-        <p class="fine">An estimate, with real prices from the Sources section. A quote from an installer will differ. We assume you keep the generator for bad weeks and it covers about 10% of your power.</p>
-      </div>
-
-      <div class="card risk" id="risk">
-        <p class="eyebrow">Is your generator placed safely?</p>
-        <p class="risk-level" id="risk-level"></p>
-        <p id="risk-text"></p>
-        <ul class="risk-tips" id="risk-tips"></ul>
-      </div>
-
+    <section class="panel solar" aria-live="polite">
+      <h2>Solar for the same load</h2>
+      <p class="out-total green"><span id="s-cost">₦0</span></p>
+      <p class="payback" id="s-payback"></p>
+      <dl class="lines">
+        <div><dt>Solar panels</dt><dd id="s-panels"></dd></div>
+        <div><dt>Battery (lithium)</dt><dd id="s-battery"></dd></div>
+        <div><dt>Inverter</dt><dd id="s-inverter"></dd></div>
+        <div><dt>Fitting and cables</dt><dd id="s-install"></dd></div>
+        <div class="strong"><dt>Saved after five years</dt><dd id="s-save5"></dd></div>
+      </dl>
+      <p class="fine">An estimate, with real prices from the Sources section. An installer's quote will differ. We assume you keep the generator for bad weeks and it covers about 10% of your power.</p>
       <div class="actions">
         <button class="btn primary" id="quote">Get a solar quote</button>
         <button class="btn" id="share">Share this result</button>
       </div>
     </section>
+
+    <section class="panel" id="fumes" aria-labelledby="place-h">
+      <h2 id="place-h">Is your generator placed safely?</h2>
+      <p class="sub">Carbon monoxide has no smell and no colour. Tell us where it sits.</p>
+      <div class="choices" id="placement" role="radiogroup" aria-label="Generator placement"></div>
+      <label class="check">
+        <input type="checkbox" id="sleeping">
+        <span>It runs while people are sleeping</span>
+      </label>
+      <div class="risk" id="risk">
+        <p class="risk-level" id="risk-level"></p>
+        <p id="risk-text"></p>
+        <ul class="risk-tips" id="risk-tips"></ul>
+      </div>
+    </section>
   </div>
 
-  <section class="facts" aria-labelledby="facts-h">
+  <section class="facts band" aria-labelledby="facts-h">
     <h2 id="facts-h">Why the placement question matters</h2>
     <p class="lede">Carbon monoxide has no smell and no colour. People die in their sleep without waking up. Nobody in Nigeria keeps a proper count of these deaths, so we started one from news reports.</p>
     <figure>
