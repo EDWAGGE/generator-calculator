@@ -88,7 +88,24 @@ pl.addEventListener("click",function(e){
   var b=e.target.closest(".choice");if(!b)return;state.placement=b.dataset.id;
   [].forEach.call(pl.children,function(c){c.setAttribute("aria-checked",c===b);});calc();
 });
+// ---- petrol price by state, from prices.json (refreshed daily by a GitHub Action) ----
+var STATES=["Abia","Abuja","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara"];
+var PRICES=null,priceEdited=false;
+var st=$("state");
+STATES.forEach(function(n){var o=document.createElement("option");o.value=o.textContent=n;if(n==="Lagos")o.selected=true;st.appendChild(o);});
+function fmtDate(iso){var d=new Date(iso+"T12:00:00");return isNaN(d)?iso:d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});}
+function applyState(){
+  priceEdited=false;if(!PRICES)return;
+  var name=st.value,v=PRICES.states[name],vals=Object.keys(PRICES.states).map(function(k){return PRICES.states[k];}),h;
+  if(!v){v=Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length/5)*5;
+    h="No NNPC price reported for "+name+" yet. Showing the average of "+vals.length+" states, as of "+fmtDate(PRICES.price_date)+". Change it to what you pay.";}
+  else h="NNPC pump price for "+name+", reported "+fmtDate(PRICES.price_date)+" (checked "+fmtDate(PRICES.checked)+"). Not a live station price. Change it to what you pay.";
+  $("price").value=N.format(v);$("price-hint").textContent=h;calc();
+}
+st.addEventListener("change",applyState);
+fetch("prices.json",{cache:"no-cache"}).then(function(r){return r.json();}).then(function(j){PRICES=j;if(!priceEdited)applyState();}).catch(function(){});
 ["spend","price"].forEach(function(id){
+  $(id).addEventListener("input",function(){if(id==="price"){priceEdited=true;$("price-hint").textContent="You set this price.";}});
   $(id).addEventListener("input",calc);
   $(id).addEventListener("blur",function(){fmtInput(this);});
 });

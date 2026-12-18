@@ -1,0 +1,15 @@
+{
+  "checked": "2026-12-18",
+  "source": "NNPC retail pump prices reported by Legit.ng",
+  "source_url": "https://legit.ng/business-economy/energy/1746560-nnpc-announces-petrol-prices-lagos-abuja-5-states",
+  "price_date": "2026-12-14",
+  "states": {
+    "Lagos": 1149,
+    "Osun": 1149,
+    "Delta": 1180,
+    "Abuja": 1190,
+    "Kaduna": 1200,
+    "Adamawa": 1200,
+    "Borno": 1205
+  }
+}

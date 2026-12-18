@@ -34,6 +34,10 @@ Move a slider and every number updates at once, in the style of Wise's fee calcu
 
 Solar prices come from a single source and vary by roughly 10% between cities. Treat results as a planning estimate, not a quote.
 
+## Petrol prices
+
+The page reads `docs/prices.json`. A GitHub Action (`.github/workflows/prices.yml`) runs `scripts/update_prices.py` every day. It finds the newest NNPC pump-price report on Legit.ng and reads the state prices from it. If it finds nothing usable it keeps the old prices and only moves the "checked" date. This is not a live feed from filling stations; no public feed of that kind exists in Nigeria. People can always type their own price.
+
 ## Fume deaths data
 
 `research/generator_fume_deaths_pilot.csv` is a pilot search of Nigerian news, 2024 to mid-2026: nine incidents, with the cause suspected or unconfirmed in four. News misses many deaths, so the true figure is higher. Corrections and additions are welcome through an issue or pull request.

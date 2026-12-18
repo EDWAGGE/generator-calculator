@@ -64,6 +64,10 @@
         </span>
       </label>
 
+      <label class="field state-pick" for="state">
+        <span class="field-label">Where do you buy petrol?</span>
+        <span class="pill-select"><select id="state" aria-label="State"></select></span>
+      </label>
       <label class="field big" for="price">
         <span class="field-label">Petrol price near me</span>
         <span class="field-row">
@@ -71,7 +75,7 @@
           <input id="price" inputmode="numeric" autocomplete="off" value="1,149">
           <span class="field-suffix">per litre</span>
         </span>
-        <span class="hint">NNPC Lagos pump price, 14 Dec 2026. Change it to what you actually pay.</span>
+        <span class="hint" id="price-hint">NNPC Lagos pump price, 14 Dec 2026. Change it to what you actually pay.</span>
       </label>
 
       <div class="field">
@@ -153,7 +157,7 @@
   <section class="sources" id="sources">
     <h2>Where the numbers come from</h2>
     <ul>
-      <li><strong>Petrol, ₦1,149 a litre in Lagos:</strong> <a href="https://www.legit.ng/business-economy/energy/1746560-nnpc-announces-petrol-prices-lagos-abuja-5-states">NNPC pump price reported by Legit.ng, 14 December 2026</a>. Dangote and Pinnacle depot prices that week were ₦1,082 and ₦1,084 (<a href="https://allafrica.com/stories/202612150195.html">AllAfrica, 15 December 2026</a>). Pump prices move often, so check yours.</li>
+      <li><strong>Petrol price by state:</strong> pick your state and the price fills in from the latest NNPC pump prices reported in the news. A script checks for a new report every day. It is not a live feed from filling stations, because no such public feed exists in Nigeria; stations can differ from NNPC, so change the number if you pay something else. States with no reported price get the average of the reported ones. As an example, <strong>₦1,149 a litre in Lagos:</strong> <a href="https://www.legit.ng/business-economy/energy/1746560-nnpc-announces-petrol-prices-lagos-abuja-5-states">NNPC pump price reported by Legit.ng, 14 December 2026</a>. Dangote and Pinnacle depot prices that week were ₦1,082 and ₦1,084 (<a href="https://allafrica.com/stories/202612150195.html">AllAfrica, 15 December 2026</a>). Pump prices move often, so check yours.</li>
       <li><strong>Solar and inverter prices:</strong> the 5kVA system breakdown in <a href="https://solardecide.pages.dev/blog/5kva-solar-system-cost-nigeria-2026">SolarDecide, April 2026</a>: panels about ₦280 a watt, a 9.6kWh lithium battery ₦480,000, a 5kVA inverter ₦550,000 to ₦900,000, fitting ₦120,000 to ₦200,000. One source only, and prices vary by about 10% between cities.</li>
       <li><strong>Appliance watts:</strong> the Standard size for each appliance follows the running watts in <a href="https://solardecide.pages.dev/blog/solar-inverter-size-calculator-nigeria">SolarDecide's inverter guide for Nigeria</a>: standing fan 60 W, ceiling fan 75 W, fridge 150 W, 200-litre chest freezer 150 W, 9 W LED bulb, 1 HP air conditioner 900 W, 0.5 HP water pump 400 W, kettle 1,500 W. The Small and Big sizes are our own typical ranges, not measurements. The exact figure is on the sticker at the back of your appliance, so type it in if you know it.</li>
       <li><strong>Fuel burned per unit of power:</strong> we assume 0.7 litres of petrol per kWh, which is typical for a small generator that is not fully loaded. Yours may be between 0.5 and 1.0. This is our assumption, not a measurement.</li>

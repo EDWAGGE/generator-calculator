@@ -228,3 +228,10 @@ html[data-theme="dark"] .sizes{background:#1f2b52}
 html[data-theme="dark"] .size[aria-checked="true"]{background:#4d6bff}
 html[data-theme="dark"] .watt{border-color:#33427a}
 html[data-theme="dark"] .watt input{color:#f2f6ff}
+
+/* state picker */
+.field.state-pick{margin:0}
+.pill-select{display:block;background:var(--sky);border-radius:999px;padding:0 6px 0 14px}
+.pill-select select{width:100%;border:0;background:transparent;font:600 15px var(--sans);color:var(--navy);padding:11px 8px 11px 0;outline:0;cursor:pointer}
+html[data-theme="dark"] .pill-select{background:#1f2b52}
+html[data-theme="dark"] .pill-select select{color:#eaf0ff}
